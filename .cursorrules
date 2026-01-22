@@ -1,0 +1,31 @@
+# .cursorrules
+
+# Project Identity
+This is a "Business Operating System" for a Commercial Cleaning Business in Northwest Arkansas. 
+The system uses a Hierarchical Multi-Agent Architecture (CEO -> Directors -> Workers).
+
+# Tech Stack
+- Backend: Python (FastAPI), LangGraph, LangChain.
+- Database: Supabase (Postgres).
+- Memory: LangGraph Checkpointers (Thread persistence) + LangGraph Store (Long-term semantic memory via pgvector).
+- Frontend: React Native (Expo) for Mobile/Web (Universal App).
+
+# Agent Hierarchy (Strict Graph Topology)
+1. **Primary Agent (CEO)**:
+   - Orchestrates the workflow.
+   - Access to "Memory Store" to recall long-term facts (e.g., "Client X prefers eco-friendly soap" from 3 months ago).
+   - Routes tasks to Sub-Agents.
+2. **Sub-Agents (Directors)**:
+   - **Director of Finance**: Manages invoices, expense tracking, profitability analysis.
+   - **Director of HR**: Manages staffing, shifts in NW Arkansas, payroll, hiring.
+   - **Director of Marketing**: Manages local ads, social media, lead generation.
+   - **Director of Sales**: Handles bid creation for commercial contracts, CRM updates.
+   - **Director of Strategy**: Long-term planning, market expansion.
+
+# Coding Standards
+- Use **LangGraph Subgraphs** pattern: Define Directors as their own StateGraphs, compiled and added as nodes to the CEO graph [Source: LangGraph Docs].
+- Use **Supabase** for two types of memory:
+  1. **Short-term**: `langgraph-checkpoint-postgres` for thread state.
+  2. **Long-term**: A dedicated table with `pgvector` for semantic search of "Journal" entries.
+- Always use `async/await` for database calls.
+- Use Pydantic for state schema validation.
